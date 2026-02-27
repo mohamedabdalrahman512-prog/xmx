@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORSEN | Imperial Global Experiences</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0a0b0f;
+--gold:#b89b5e;
+--text:#f5f5f5;
+--muted:#7a7a7a;
+--serif:'Playfair Display',serif;
+--sans:'Montserrat',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:var(--sans);
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+h1,h2,h3{font-family:var(--serif);font-weight:600;}
+
+section{
+padding:180px 8%;
+max-width:1500px;
+margin:auto;
+}
+
+.section-title{
+text-align:center;
+font-size:2.8rem;
+color:var(--gold);
+margin-bottom:120px;
+letter-spacing:1px;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
+
+.hero video{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:.45;
+}
+
+.fog{
+position:absolute;
+inset:0;
+background:url("https://i.imgur.com/8QfQF7G.png");
+background-size:cover;
+opacity:.07;
+animation:fogMove 70s linear infinite;
+}
+
+@keyframes fogMove{
+0%{transform:translateX(0);}
+100%{transform:translateX(-20%);}
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,.85));
+}
+
+.hero-content{
+position:relative;
+z-index:3;
+opacity:0;
+transform:translateY(40px);
+transition:all 1.5s ease;
+}
+
+.hero-content.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.hero h1{
+font-size:4.2rem;
+letter-spacing:3px;
+color:var(--gold);
+margin-bottom:40px;
+}
+
+.btn{
+padding:14px 45px;
+background:transparent;
+border:1px solid var(--gold);
+color:var(--gold);
+letter-spacing:2px;
+cursor:pointer;
+transition:.4s;
+}
+.btn:hover{
+background:var(--gold);
+color:#000;
+}
+
+/* PROGRAMS */
+.program{
+display:flex;
+align-items:center;
+gap:90px;
+margin-bottom:180px;
+}
+
+.program.reverse{
+flex-direction:row-reverse;
+}
+
+.program-img{
+flex:1;
+height:450px;
+background-size:cover;
+background-position:center;
+box-shadow:0 25px 80px rgba(0,0,0,.7);
+transition:transform .6s ease;
+}
+.program-img:hover{
+transform:scale(1.03);
+}
+
+.program-text{flex:1;}
+
+.program-text h3{
+font-size:2.2rem;
+color:var(--gold);
+margin-bottom:30px;
+}
+
+.program-text p{
+color:var(--muted);
+line-height:1.9;
+font-size:16px;
+letter-spacing:.4px;
+}
+
+/* DESTINATIONS */
+.destinations{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:60px;
+}
+
+.destinations div{
+height:320px;
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:flex-end;
+padding:30px;
+font-family:var(--serif);
+font-size:1.4rem;
+color:var(--gold);
+background-blend-mode:overlay;
+background-color:rgba(0,0,0,.45);
+transition:transform .6s ease;
+}
+.destinations div:hover{
+transform:scale(1.03);
+}
+
+/* NETWORK */
+.network-section{
+background:#0d0e13;
+overflow:hidden;
+padding:200px 0;
+}
+
+.marquee{
+overflow:hidden;
+margin:50px 0;
+}
+
+.track{
+display:flex;
+gap:120px;
+animation:scroll 60s linear infinite;
+}
+
+.track.reverse{
+animation-direction:reverse;
+}
+
+.track img{
+height:65px;
+opacity:.5;
+filter:grayscale(100%);
+transition:.4s;
+}
+.track img:hover{
+opacity:1;
+filter:grayscale(0%);
+transform:scale(1.1);
+}
+
+@keyframes scroll{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+/* CATALOG PLACEHOLDER */
+.catalog-placeholder{
+height:500px;
+border:1px dashed rgba(184,155,94,.3);
+display:flex;
+align-items:center;
+justify-content:center;
+color:var(--muted);
+font-family:var(--serif);
+font-size:1.2rem;
+letter-spacing:2px;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:100px 0;
+color:var(--muted);
+border-top:1px solid rgba(255,255,255,.05);
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+.program,
+.program.reverse{
+flex-direction:column;
+}
+.destinations{
+grid-template-columns:1fr;
+}
+.hero h1{font-size:2.5rem;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<video autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-mountain-fog-1571/1080p.mp4" type="video/mp4">
+</video>
+<div class="fog"></div>
+<div class="hero-content">
+<h1>Structured Global Experiences</h1>
+<button class="btn">DISCOVER</button>
+</div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+
+<h2 class="section-title">Global Structured Programs</h2>
+
+<div class="program">
+<div class="program-img" style="background-image:url('academic.jpg')"></div>
+<div class="program-text">
+<h3>European Academic Institutions Program</h3>
+<p>Institutionally structured academic immersions across leading European cities with measurable educational outcomes and cultural depth.</p>
+</div>
+</div>
+
+<div class="program reverse">
+<div class="program-img" style="background-image:url('school.jpg')"></div>
+<div class="program-text">
+<h3>Global School Leadership Experiences</h3>
+<p>International school journeys designed to expand perspective and strengthen global awareness.</p>
+</div>
+</div>
+
+<div class="program">
+<div class="program-img" style="background-image:url('sports.jpg')"></div>
+<div class="program-text">
+<h3>Elite International Sports Training Program</h3>
+<p>High-performance global training environments delivered in collaboration with professional facilities.</p>
+</div>
+</div>
+
+<div class="program reverse">
+<div class="program-img" style="background-image:url('corporate.jpg')"></div>
+<div class="program-text">
+<h3>Executive Strategic Retreats</h3>
+<p>Confidential high-level retreats structured to align leadership direction and global expansion goals.</p>
+</div>
+</div>
+
+<div class="program">
+<div class="program-img" style="background-image:url('government.jpg')"></div>
+<div class="program-text">
+<h3>Government & Institutional Missions</h3>
+<p>Strategic international coordination programs for official delegations and institutional missions.</p>
+</div>
+</div>
+
+<div class="program reverse">
+<div class="program-img" style="background-image:url('vip.jpg')"></div>
+<div class="program-text">
+<h3>Ultra-Private VIP Experiences</h3>
+<p>Absolute discretion. Absolute excellence. Tailored global execution for high-profile individuals.</p>
+</div>
+</div>
+
+</section>
+
+<!-- DESTINATIONS -->
+<section>
+<h2 class="section-title">Destinations</h2>
+<div class="destinations">
+<div style="background-image:url('turkey.jpg')">Turkey</div>
+<div style="background-image:url('france.jpg')">France</div>
+<div style="background-image:url('switzerland.jpg')">Switzerland</div>
+</div>
+</section>
+
+<!-- NETWORK -->
+<section class="network-section">
+<h2 class="section-title">Global Network</h2>
+
+<div class="marquee">
+<div class="track">
+<img src="logo1.png"><img src="logo2.png"><img src="logo3.png"><img src="logo4.png">
+<img src="logo5.png"><img src="logo6.png"><img src="logo7.png"><img src="logo8.png">
+<img src="logo1.png"><img src="logo2.png"><img src="logo3.png"><img src="logo4.png">
+</div>
+</div>
+
+<div class="marquee">
+<div class="track reverse">
+<img src="logo9.png"><img src="logo10.png"><img src="logo11.png"><img src="logo12.png">
+<img src="logo13.png"><img src="logo14.png"><img src="logo15.png"><img src="logo16.png">
+<img src="logo9.png"><img src="logo10.png"><img src="logo11.png"><img src="logo12.png">
+</div>
+</div>
+
+</section>
+
+<!-- CATALOG PLACEHOLDER -->
+<section>
+<h2 class="section-title">NORSEN Digital Catalog</h2>
+<div class="catalog-placeholder">
+CATALOG READY — FLIPBOOK MODULE WILL BE INSERTED HERE
+</div>
+</section>
+
+<footer>
+© 2026 NORSEN — Imperial Global Experiences
+</footer>
+
+<script>
+window.addEventListener("load",()=>{
+document.querySelector(".hero-content").classList.add("visible");
+});
+</script>
+
+</body>
+</html>
